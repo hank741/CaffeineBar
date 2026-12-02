@@ -1,7 +1,13 @@
 # CaffeineBar
 
+[![CI](https://github.com/hank741/CaffeineBar/actions/workflows/ci.yml/badge.svg)](https://github.com/hank741/CaffeineBar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-lightgrey)
+
 一个常驻 macOS 菜单栏的免休眠小工具。底层通过 spawn `/usr/bin/caffeinate` 子进程实现断言，
 无 Dock 图标（`LSUIElement`），点击菜单栏图标弹出面板，面板外点击自动收起。
+
+<img src="docs/images/panel.png" width="360" alt="CaffeineBar 面板截图">
 
 ## 环境要求
 
@@ -9,6 +15,15 @@
 - Swift 6.0 及以上（本机 `swift --version` = 6.4.2）
 - **只需要 Command Line Tools，不需要 Xcode.app**：本项目是纯 SwiftPM 包，
   没有任何 `.xcodeproj`，也不依赖 `xcodebuild`。
+
+## 直接下载
+
+不想自己编译的话，到 [Releases](https://github.com/hank741/CaffeineBar/releases/latest) 下载
+`CaffeineBar-v1.0.0.zip`，解压后把 `CaffeineBar.app` 拖进「应用程序」。
+
+> 本包是 ad-hoc 签名、未经 Apple 公证，首次打开请右键 →「打开」，或到
+> 「系统设置 → 隐私与安全性」点「仍要打开」。
+> 想让「登录时自动启动」稳定生效，App 需要放在 `/Applications` 下。
 
 ## 构建与运行
 
@@ -96,6 +111,9 @@ CaffeineBar/
 ├── Resources/Info.plist
 ├── Resources/AppIcon.icns           # 由 tools/make-icon.swift 生成的 App 图标
 ├── tools/make-icon.swift            # 离屏绘制图标 -> iconset -> iconutil 打包 icns
+├── .github/workflows/ci.yml         # CI：编译 + 测试 + 打包 + 校验产物
+├── docs/images/panel.png            # README 配图
+├── LICENSE
 ├── build.sh
 └── README.md
 ```
