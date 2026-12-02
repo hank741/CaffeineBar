@@ -1,10 +1,14 @@
 name: CI
 
+# 说明：本仓库所属账号为新注册账号，GitHub 尚未为其分配 hosted runner，
+# 任务会在排队约 15 分钟后被整批取消（runner_name 为空、0 个 step 执行）。
+# 这是账号层面的限制，与 workflow 配置无关。
+# 因此暂时只保留手动触发；账号恢复正常后，把下面注释掉的自动触发打开即可。
 on:
-  push:
-    branches: [ main ]
-  pull_request:
   workflow_dispatch:
+  # push:
+  #   branches: [ main ]
+  # pull_request:
 
 permissions:
   contents: read
